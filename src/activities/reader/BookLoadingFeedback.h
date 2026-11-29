@@ -11,8 +11,9 @@ class BookLoadingFeedback {
   bool pending = false;
 
  public:
-  // Cached X4 Pro opens load the first page ~0.65 s after start (2.0 SD logs).
-  static constexpr uint32_t DELAY_MS = 1000;
+  // Cached X4 Pro opens load the first page 0.6–1.1 s after start (2.0 SD logs);
+  // the popup itself costs ~1.8 s, so only show it for genuinely slow opens.
+  static constexpr uint32_t DELAY_MS = 2000;
 
   void start();
   void finish() { pending = false; }
